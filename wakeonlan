@@ -1,0 +1,36 @@
+#!/usr/bin/env python3
+"""Wake-on-LAN tool. Reads hostname→MAC mappings from servers.json."""
+import json
+import os
+import socket
+import sys
+
+CONFIG_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "servers.json")
+# Also check the deployed location on the GLKVM
+if not os.path.exists(CONFIG_PATH):
+    CONFIG_PATH = "/opt/jellyfin-gateway/servers.json"
+
+
+def load_hosts():
+    with open(CONFIG_PATH) as f:
+        data = json.load(f)
+    return {key: srv["mac"] for key, srv in data["servers"].items()}
+
+
+if len(sys.argv) < 2:
+    hosts = load_hosts()
+    print("Usage: wakeonlan <MAC_ADDRESS or hostname>")
+    print(f"\nAvailable hosts:")
+    for name, mac in hosts.items():
+        print(f"  {name} → {mac}")
+    sys.exit(1)
+
+hosts = load_hosts()
+input_arg = sys.argv[1]
+mac = hosts.get(input_arg, input_arg)
+
+s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+s.setsockopt(socket.SOL_SOCKET, socket.SO_BROADCAST, 1)
+magic = bytes.fromhex('FF' * 6 + mac.replace(':', '') * 16)
+s.sendto(magic, ('255.255.255.255', 9))
+print(f"Sending magic packet to {mac} ({input_arg})")

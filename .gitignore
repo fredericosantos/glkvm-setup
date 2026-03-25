@@ -1,0 +1,6 @@
+.env
+.dns_cache.json
+caddy
+servers.json
+Caddyfile
+nginx-kvmd.conf

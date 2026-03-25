@@ -1,0 +1,29 @@
+{
+  "domain": "example.com",
+  "glkvm": {
+    "tailscale_ip": "100.x.x.x",
+    "lan_ip": "192.168.1.x",
+    "subdomain": "glkvm"
+  },
+  "servers": {
+    "my-server": {
+      "name": "My Server",
+      "host": "100.x.x.x",
+      "port": 8096,
+      "mac": "aa:bb:cc:dd:ee:ff",
+      "routes": {
+        "on.my-server": "https://homepage.example.com",
+        "watch": "https://jellyfin.example.com"
+      }
+    },
+    "another-server": {
+      "name": "Another Server",
+      "host": "100.x.x.x",
+      "port": 22,
+      "mac": "aa:bb:cc:dd:ee:ff",
+      "routes": {
+        "on.another-server": null
+      }
+    }
+  }
+}

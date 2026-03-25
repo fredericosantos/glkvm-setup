@@ -1,0 +1,22 @@
+#!/bin/sh
+case "$1" in
+    start)
+        printf "Starting Caddy: "
+        . /etc/caddy/.env 2>/dev/null
+        export CLOUDFLARE_API_TOKEN
+        /usr/bin/caddy start --config /etc/caddy/Caddyfile 2>/dev/null
+        echo "OK"
+        ;;
+    stop)
+        printf "Stopping Caddy: "
+        /usr/bin/caddy stop 2>/dev/null
+        echo "OK"
+        ;;
+    restart)
+        $0 stop; $0 start
+        ;;
+    *)
+        echo "Usage: $0 {start|stop|restart}"
+        exit 1
+        ;;
+esac
